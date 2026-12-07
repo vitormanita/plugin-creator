@@ -1,0 +1,13 @@
+{
+  "name": "plugin-creator",
+  "version": "0.1.0",
+  "description": "Build, test, and prepare Claude Code plugins for distribution.",
+  "author": {
+    "name": "Vitor Manita",
+    "url": "https://github.com/vitormanita"
+  },
+  "homepage": "https://github.com/vitormanita/plugin-creator",
+  "repository": "https://github.com/vitormanita/plugin-creator",
+  "license": "Apache-2.0",
+  "keywords": ["plugins", "plugin-development", "evals", "marketplace", "skills"]
+}

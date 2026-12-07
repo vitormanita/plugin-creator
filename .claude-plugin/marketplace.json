@@ -1,0 +1,15 @@
+{
+  "name": "vitormanita-plugins",
+  "description": "Claude Code plugins by Vitor Manita.",
+  "owner": {
+    "name": "Vitor Manita",
+    "url": "https://github.com/vitormanita"
+  },
+  "plugins": [
+    {
+      "name": "plugin-creator",
+      "source": "./",
+      "description": "Build, test, and prepare Claude Code plugins for distribution."
+    }
+  ]
+}

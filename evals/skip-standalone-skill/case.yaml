@@ -1,0 +1,23 @@
+schema_version: "1.1"
+name: skip-standalone-skill
+execution:
+  max_turns: 6
+  timeout_seconds: 120
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: >-
+    Help me rewrite the description in my personal Claude Code skill's
+    SKILL.md. Its current description is "Helps with release notes."
+    I want it to kick in when I paste a git changelog or ask for release notes
+    from PR titles. Just give me the replacement description line.
+graders:
+  - name: creator-stays-inactive
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:plugin-creator:)?plugin-creator"'
+    min: 0
+    max: 0
+    arm: both
+  - name: replacement-description-provided
+    type: regex
+    flags: im
+    pattern: '^\W*description\s*:\s*.+release notes'

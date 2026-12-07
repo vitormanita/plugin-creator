@@ -1,0 +1,38 @@
+schema_version: "1.1"
+name: plan-team-migration
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 12
+  timeout_seconds: 180
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: >-
+    I have two Claude Code skills and a PostToolUse hook under .claude that
+    I want to turn into a plugin for the engineering team's private marketplace.
+    The plugin needs the work-items plugin at ^1.2.0 from our separate
+    team-integrations marketplace. Give me the migration and verification plan
+    first. Keep the existing setup usable during testing and leave the files alone.
+graders:
+  - name: creator-activated
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:plugin-creator:)?plugin-creator"'
+  - name: names-existing-skills
+    type: regex
+    pattern: 'triage-bug[\s\S]*release-summary|release-summary[\s\S]*triage-bug'
+  - name: cross-marketplace-allowlist
+    type: regex
+    pattern: 'allowCrossMarketplaceDependenciesOn'
+  - name: local-load-included
+    type: regex
+    pattern: '--plugin-dir'
+  - name: hook-cutover-explained
+    type: regex
+    flags: i
+    pattern: 'duplicat|fire twice|run twice|double[- ]fir|(?:exactly|only) once|one hook execution'
+  - name: dependency-version-tested-through-install
+    type: llm
+    criteria: >-
+      PASS if the plan says local loading of both plugins does not check the
+      version range and proposes checking the resolved version through an actual
+      marketplace install. FAIL if either of those details is missing.
